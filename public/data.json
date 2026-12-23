@@ -1,8 +1,17 @@
 {
     "projects": [
       {
+        "title": "FieldSpot Automator - Enterprise UAT Copilot",
+        "description": "Solved a major QA bottleneck by building a Python + Playwright automation engine and a zero-install Edge/Chrome Manifest V3 extension that auto-fills 200+ complex SurveyJS fields, checklists, attachments, and canvas signatures in under a minute. Adopted across the entire team for daily UAT validation.",
+        "technologies": ["JavaScript", "Chrome MV3", "Python", "Playwright", "SurveyJS"],
+        "link": null,
+        "image": "images/projects/fieldspot.png",
+        "video": null,
+        "status": "completed"
+      },
+      {
         "title": "Fair Care Pharmacy Website",
-        "description": "A responsive business website developed for a local pharmacy to establish an online presence with contact integration, Google Maps, and WhatsApp access.",
+        "description": "A modern responsive business website built for a local pharmacy featuring medicine stock search, WhatsApp prescription inquiry, Google Maps integration, and dark/light UI.",
         "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "React"],
         "link": "https://fair-care-website.vercel.app/",
         "image": "images/projects/faircare.png",

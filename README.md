@@ -1,6 +1,6 @@
-# Umer Azmi — Developer Portfolio
+# Umer Azmi - Developer Portfolio
 
-Modern, fully responsive portfolio built with HTML, CSS, and JavaScript. Content dynamically rendered from JSON with a dark theme and smooth animations.
+Modern, responsive portfolio built with React, TypeScript, Tailwind CSS v4, and Motion (`motion/react`). Content is dynamically loaded from `public/data.json` with dark/light theme transitions and smooth animations.
 
 🔗 **Live:** [View Live Portfolio](https://umerazmi.github.io/)
 
@@ -9,33 +9,43 @@ Modern, fully responsive portfolio built with HTML, CSS, and JavaScript. Content
 ## 🖥 Preview
 
 ### Desktop
-<img src="images/desktop-preview.png" alt="Desktop Preview" width="600">
-
-### Mobile
-<img src="images/mobile-preview.png" alt="Mobile Preview" width="280">
+<img src="public/images/desktop-preview.png" alt="Desktop Preview" width="600">
 
 ---
 
 ## ✨ Features
 
-* Responsive layout with glass-style nav and mobile hamburger menu
-* CSS typing animation, profile image ring, scroll reveal effects
-* Skills, projects, education and experience all rendered from `data.json`
-* Project filter (All / Live / In Dev / Concept / Completed) with video hover
-* Working contact form via Formspree
-* SEO ready — meta tags, sitemap.xml, robots.txt
+* Floating glass pill navigation with animated active indicator and mobile slide-over drawer
+* Animated Sun/Moon theme switcher (dark obsidian & warm light themes via View Transitions API)
+* 3D tilt hero portrait with directional crimson rim glow, subtle cursor spotlight, and suit/coat switcher
+* Asymmetric Bento services grid with mouse-tracking spotlight cards and micro-visuals
+* Infinite dual-row skills marquee, category filter tabs, and compact switch
+* Scroll-tracing Experience and Education timelines
+* Single-row horizontal scrolling Projects carousel with interactive pill scrollbar, stack dropdown, video previews, and detail modal
+* Validated contact form via Formspree with toast notifications
+* SEO ready - canonical URL, OpenGraph, Twitter Card, JSON-LD Person schema, `sitemap.xml`, `robots.txt`
 
 ---
 
 ## 🛠 Tech Stack
 
-HTML5 · CSS3 · Vanilla JS · Fetch API · Intersection Observer · Google Fonts · Font Awesome · Formspree
+React 19 · TypeScript · Vite · Tailwind CSS v4 · Motion (`motion/react`) · Lucide Icons · Formspree · GitHub Pages Actions
 
 ---
 
 ## 🚀 Run Locally
 
-Clone the repo and open `index.html` in a browser, or use **Live Server** in VS Code.
+```bash
+npm install
+npm run dev
+```
+
+To build for production:
+
+```bash
+npm run build
+npm run preview
+```
 
 ---
 
