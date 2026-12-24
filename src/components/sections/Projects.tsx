@@ -22,7 +22,7 @@ const STATUS_TABS: { key: 'all' | ProjectStatus; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'live', label: 'Live' },
   { key: 'in development', label: 'In Dev' },
-  { key: 'concept', label: 'Concept' },
+  { key: 'personal', label: 'Personal' },
   { key: 'completed', label: 'Completed' },
 ];
 
@@ -53,7 +53,7 @@ function getStatusBadge(status: ProjectStatus) {
       };
     default:
       return {
-        label: 'Concept',
+        label: 'Personal',
         cls: 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]',
       };
   }

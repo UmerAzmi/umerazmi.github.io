@@ -28,7 +28,7 @@ export interface ExperienceItem {
   highlights: string[];
 }
 
-export type ProjectStatus = 'live' | 'in development' | 'concept' | 'completed';
+export type ProjectStatus = 'live' | 'in development' | 'personal' | 'completed';
 
 export interface ProjectItem {
   title: string;
