@@ -346,11 +346,13 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                   const badge = getStatusBadge(project.status);
                   const imgPath = project.image ? `/${project.image.replace(/^\.\//, '')}` : null;
                   const videoPath = project.video ? `/${project.video.replace(/^\.\//, '')}` : null;
-                  const noLinkTag = project.video
-                    ? 'Demo Video'
-                    : project.status === 'in development'
-                      ? 'In Development'
-                      : 'Internal Team Tool';
+                  const noLinkTag = project.linkLabel
+                    ? project.linkLabel
+                    : project.video
+                      ? 'Demo Video'
+                      : project.status === 'in development'
+                        ? 'In Development'
+                        : 'Internal Team Tool';
 
                   return (
                     <motion.div
@@ -663,7 +665,13 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                     </a>
                   ) : (
                     <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-[var(--text-muted)]">
-                      {selectedProject.video ? 'Demo video preview only' : 'Internal team production tool'}
+                      {selectedProject.linkLabel
+                        ? selectedProject.linkLabel === 'Internal Team Tool'
+                          ? 'Internal team production tool'
+                          : selectedProject.linkLabel
+                        : selectedProject.video
+                          ? 'Demo video preview only'
+                          : 'Internal team production tool'}
                     </span>
                   )}
                 </div>

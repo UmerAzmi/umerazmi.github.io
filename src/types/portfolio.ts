@@ -38,6 +38,7 @@ export interface ProjectItem {
   image: string | null;
   video: string | null;
   status: ProjectStatus;
+  linkLabel?: string;
 }
 
 export interface PortfolioData {

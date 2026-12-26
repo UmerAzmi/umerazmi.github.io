@@ -5,9 +5,19 @@
         "description": "Solved a major QA bottleneck by building a Python + Playwright automation engine and a zero-install Edge/Chrome Manifest V3 extension that auto-fills 200+ complex SurveyJS fields in under 1 minute instead of ~20 minutes by hand.",
         "technologies": ["JavaScript", "Chrome MV3", "Python", "Playwright", "SurveyJS"],
         "link": null,
+        "linkLabel": "Internal Team Tool",
         "image": null,
         "video": "videos/fieldspot-sample-demo.mp4",
         "status": "completed"
+      },
+      {
+        "title": "SpendLens - Offline Statement Tracker",
+        "description": "Built out of the frustration of bouncing between bank PDFs, credit card bills, and UPI apps (GPay, PhonePe, Paytm, and others) just to see where money went or who owed me back. Runs 100% locally as a strict-CSP web app on GitHub Pages and a zero-INTERNET Android APK via Capacitor, unifying statements with running-balance direction checks, credit card sign handling, duplicate-safe monthly stacking, People & Shops merging with Compare-before-Merge, Paid For tracking, failed-attempt restore, PDF row previews, and JSON/Excel/CSV/HTML exports.",
+        "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Capacitor", "Vite", "PWA"],
+        "link": "https://umerazmi.github.io/spendlens/",
+        "image": "images/projects/spendlens.png",
+        "video": null,
+        "status": "personal"
       },
       {
         "title": "UA Game Library - Playable Games & Apps Hub",
