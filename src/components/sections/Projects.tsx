@@ -446,9 +446,16 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
 
                           {/* Body */}
                           <div className="flex flex-1 flex-col gap-3 p-5.5">
-                            <h3 className="font-display text-lg leading-snug font-bold">
-                              {project.title}
-                            </h3>
+                            <div className="flex items-start justify-between gap-3">
+                              <h3 className="font-display text-lg leading-snug font-bold">
+                                {project.title}
+                              </h3>
+                              {project.year && (
+                                <span className="font-mono-code shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[var(--text-muted)]">
+                                  {project.year}
+                                </span>
+                              )}
+                            </div>
                             <p className="flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
                               {project.description}
                             </p>
@@ -592,6 +599,11 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                   <h3 id="modal-project-title" className="font-display text-lg font-bold">
                     {selectedProject.title}
                   </h3>
+                  {selectedProject.year && (
+                    <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--text-muted)]">
+                      {selectedProject.year}
+                    </span>
+                  )}
                 </div>
                 <button
                   ref={closeBtnRef}

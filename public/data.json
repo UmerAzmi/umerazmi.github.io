@@ -8,34 +8,38 @@
         "linkLabel": "Internal Team Tool",
         "image": null,
         "video": "videos/fieldspot-sample-demo.mp4",
-        "status": "completed"
+        "status": "completed",
+        "year": "2026"
       },
       {
         "title": "SpendLens - Offline Statement Tracker",
-        "description": "Built out of the frustration of bouncing between bank PDFs, credit card bills, and UPI apps (GPay, PhonePe, Paytm, and others) just to see where money went or who owed me back. Runs 100% locally as a strict-CSP web app on GitHub Pages and a zero-INTERNET Android APK via Capacitor, unifying statements with running-balance direction checks, credit card sign handling, duplicate-safe monthly stacking, People & Shops merging with Compare-before-Merge, Paid For tracking, failed-attempt restore, PDF row previews, and JSON/Excel/CSV/HTML exports.",
+        "description": "Built to stop bouncing between bank, credit card, and UPI (GPay, PhonePe, Paytm, and others) statement PDFs to track spending. Runs completely offline on your device so no personal or financial data is ever shared or uploaded.",
         "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Capacitor", "Vite", "PWA"],
         "link": "https://umerazmi.github.io/spendlens/",
         "image": "images/projects/spendlens.png",
         "video": null,
-        "status": "personal"
+        "status": "personal",
+        "year": "2026"
       },
       {
         "title": "UA Game Library - Playable Games & Apps Hub",
-        "description": "Built a centralized, installable PWA hub that brings all of my browser games and apps together in one place, currently featuring Undercover: The Imposter Game and Blind Buzzer Pro. Includes direct launching with last-played tracking, favorites saved in localStorage, search and sort controls, spotlight cards with Motion micro-animations, details modals, and a circular-transition light/dark theme toggle deployed on GitHub Pages.",
+        "description": "A centralized hub for all the apps and games I have built, making it easy to browse and launch everything directly from one place.",
         "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Vite", "PWA"],
         "link": "https://umerazmi.github.io/game-library/",
         "image": "images/projects/game-library.png",
         "video": null,
-        "status": "personal"
+        "status": "personal",
+        "year": "2026"
       },
       {
         "title": "UA Music - Personal Sound Vault",
-        "description": "Replaced a slow static music player with a responsive React and Motion streaming web app backed by Cloudflare R2 and GitHub Pages at zero hosting cost. Built an AES-256-GCM encrypted catalog vault supporting multiple user passwords, adaptive album-cover color gradients, a wave progress scrubber, and automated Android sync and library organizer scripts.",
+        "description": "A private music streaming web app currently built for personal use only, powered by Cloudflare R2 and GitHub Pages at zero hosting cost with an encrypted catalog vault and Android sync scripts.",
         "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Python", "Cloudflare R2"],
         "link": "https://umerazmi.github.io/ua-music/",
         "image": "images/projects/ua-music.png",
         "video": null,
-        "status": "personal"
+        "status": "personal",
+        "year": "2026"
       },
       {
         "title": "Fair Care Pharmacy Website",
@@ -44,7 +48,8 @@
         "link": "https://fair-care-website.vercel.app/",
         "image": "images/projects/faircare.png",
         "video": null,
-        "status": "live"
+        "status": "live",
+        "year": "2025"
       },
       {
         "title": "JavaScript Mastery Guide",
@@ -53,7 +58,8 @@
         "link": "https://UmerAzmi.github.io/javascript-mastery/",
         "image": "images/projects/js-mastery.png",
         "video": null,
-        "status": "live"
+        "status": "live",
+        "year": "2025"
       },
     {
       "title": "AI Embedded QR Code Generator & Decoder",
@@ -62,7 +68,8 @@
       "link": null,
       "image": null,
       "video": "videos/qr-code.mp4",
-      "status": "completed"
+      "status": "completed",
+      "year": "2023"
     },
     {
       "title": "BookHub – AI Book Recommendation System",
@@ -71,7 +78,8 @@
       "link": "https://bookhu3.streamlit.app/",
       "image": "images/projects/bookhub.png",
       "video": null,
-      "status": "live"
+      "status": "live",
+      "year": "2022"
     },
     {
     "title": "Explore More Projects",
