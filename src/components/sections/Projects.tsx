@@ -411,6 +411,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                               <>
                                 <video
                                   src={videoPath}
+                                  poster={imgPath || undefined}
                                   muted
                                   loop
                                   playsInline
@@ -620,6 +621,11 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                 {selectedProject.video ? (
                   <video
                     src={`/${selectedProject.video.replace(/^\.\//, '')}`}
+                    poster={
+                      selectedProject.image
+                        ? `/${selectedProject.image.replace(/^\.\//, '')}`
+                        : undefined
+                    }
                     controls
                     autoPlay
                     muted

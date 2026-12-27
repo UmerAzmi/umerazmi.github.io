@@ -6,7 +6,7 @@
         "technologies": ["JavaScript", "Chrome MV3", "Python", "Playwright", "SurveyJS"],
         "link": null,
         "linkLabel": "Internal Team Tool",
-        "image": null,
+        "image": "images/projects/fieldspot-thumb.jpg",
         "video": "videos/fieldspot-sample-demo.mp4",
         "status": "completed",
         "year": "2026"
@@ -66,7 +66,7 @@
       "description": "An AI-powered system to generate and decode QR codes with enhanced artistic styling. Built with Python and deployed using Streamlit for an interactive web interface.",
       "technologies": ["Python", "Streamlit", "OpenCV", "PIL", "NumPy"],
       "link": null,
-      "image": null,
+      "image": "images/projects/qr-code-thumb.jpg",
       "video": "videos/qr-code.mp4",
       "status": "completed",
       "year": "2023"
