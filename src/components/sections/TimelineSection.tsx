@@ -28,14 +28,17 @@ export function ExperienceSection({
   return (
     <section
       id="experience"
-      className="border-y border-[var(--border)] bg-[var(--bg-alt)] py-24"
+      className="border-t border-[var(--border)] py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1160px] px-6">
+      <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
+          index="03"
           kicker="Work history"
           titlePrefix="My"
           titleAccent="Experience"
           subtitle="Real-world roles, client delivery, and enterprise system coordination."
+          curve="wave"
+          curveLabel="CAREER ARC"
         />
 
         <div ref={timelineRef} className="relative mx-auto max-w-[820px] pl-8 sm:pl-9">
@@ -141,13 +144,16 @@ export function EducationSection({
   const scaleY = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
 
   return (
-    <section id="education" className="py-24">
-      <div className="mx-auto max-w-[1160px] px-6">
+    <section id="education" className="border-t border-[var(--border)] py-24 lg:py-28">
+      <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
+          index="04"
           kicker="Academic background"
           titlePrefix="My"
           titleAccent="Education"
           subtitle="Foundations in Information Technology, software engineering, and data systems."
+          curve="ramp"
+          curveLabel="FOUNDATION"
         />
 
         <div ref={timelineRef} className="relative mx-auto max-w-[820px] pl-8 sm:pl-9">

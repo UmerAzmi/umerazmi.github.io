@@ -7,14 +7,17 @@ export function Services() {
   return (
     <section
       id="services"
-      className="border-y border-[var(--border)] bg-[var(--bg-alt)] py-24"
+      className="py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1160px] px-6">
+      <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
+          index="01"
           kicker="What I offer"
           titlePrefix="My"
           titleAccent="Services"
           subtitle="End-to-end solutions from scoping and interface design to shipping reliable software."
+          curve="step"
+          curveLabel="06 CAPABILITIES"
         />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">

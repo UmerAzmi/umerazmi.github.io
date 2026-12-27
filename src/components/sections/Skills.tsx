@@ -6,7 +6,7 @@ import { SpotlightCard } from '../ui/SpotlightCard';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Switch } from '../ui/Switch';
 import { Tooltip } from '../ui/Tooltip';
-import { cn } from '../../lib/utils';
+import { assetUrl, cn } from '../../lib/utils';
 
 const CATEGORY_LABELS: Record<string, string> = {
   programming_languages: 'Languages',
@@ -29,7 +29,7 @@ function SkillChip({ skill, categoryLabel }: { skill: SkillItem; categoryLabel?:
       className="inline-flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)]"
     >
       <img
-        src={skill.logo.replace(/^\.\//, '/')}
+        src={assetUrl(skill.logo)}
         alt={skill.name}
         loading="lazy"
         className={cn('h-5 w-5 shrink-0 object-contain', needsInvert && 'skill-icon-invert')}
@@ -71,13 +71,16 @@ export function Skills({ skills, loading, error, onRetry }: SkillsProps) {
   }, [skills, filter]);
 
   return (
-    <section id="skills" className="py-24">
-      <div className="mx-auto max-w-[1160px] px-6">
+    <section id="skills" className="border-t border-[var(--border)] py-24 lg:py-28">
+      <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
+          index="02"
           kicker="Technical stack"
           titlePrefix="My"
           titleAccent="Skills"
           subtitle="Languages, frameworks, data tooling, and platforms I work with regularly."
+          curve="pulse"
+          curveLabel="LIVE TOOLKIT"
         />
 
         {/* Magic UI Infinite Dual-Row Marquee */}
@@ -90,7 +93,7 @@ export function Skills({ skills, loading, error, onRetry }: SkillsProps) {
                   className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--text-muted)] shadow-[var(--shadow-sm)]"
                 >
                   <img
-                    src={item.logo.replace(/^\.\//, '/')}
+                    src={assetUrl(item.logo)}
                     alt=""
                     aria-hidden="true"
                     className={cn(
@@ -109,7 +112,7 @@ export function Skills({ skills, loading, error, onRetry }: SkillsProps) {
                   className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--text-muted)] shadow-[var(--shadow-sm)]"
                 >
                   <img
-                    src={item.logo.replace(/^\.\//, '/')}
+                    src={assetUrl(item.logo)}
                     alt=""
                     aria-hidden="true"
                     className={cn(

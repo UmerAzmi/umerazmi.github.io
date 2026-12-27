@@ -18,7 +18,7 @@ export function SpotlightCard({
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
 
-  const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, var(--spotlight), transparent 65%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, var(--spotlight), transparent 65%)`;
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -36,12 +36,12 @@ export function SpotlightCard({
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -4 }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -3 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        'group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--accent-border)] hover:shadow-[var(--shadow-md)]',
+        'group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)] backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-[var(--accent-border)] hover:shadow-[var(--shadow-md)]',
         className
       )}
     >
@@ -53,7 +53,7 @@ export function SpotlightCard({
       {featuredBeam && (
         <div
           aria-hidden="true"
-          className="border-beam-ring pointer-events-none absolute inset-0 z-20 rounded-2xl p-[1.5px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="border-beam-ring pointer-events-none absolute inset-0 z-20 rounded-2xl p-[1px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
       )}
       <div className="relative z-10 h-full">{children}</div>

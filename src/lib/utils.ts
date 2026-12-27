@@ -5,6 +5,11 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function assetUrl(path: string): string {
+  const clean = path.replace(/^(\.\/|\/)+/, '');
+  return `${import.meta.env.BASE_URL}${clean}`;
+}
+
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import type { PortfolioData, ThemeMode, ToastMessage } from './types/portfolio';
-import { copyToClipboard } from './lib/utils';
+import { assetUrl, copyToClipboard } from './lib/utils';
 import { Navbar } from './components/sections/Navbar';
 import { Hero } from './components/sections/Hero';
 import { Services } from './components/sections/Services';
@@ -13,8 +13,8 @@ import {
 import { Projects } from './components/sections/Projects';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/sections/Footer';
-import { FloatingDock } from './components/ui/FloatingDock';
 import { ToastRegion } from './components/ui/ToastRegion';
+import { ChapterBackdrop } from './components/ui/ChapterBackdrop';
 
 const EMAIL = 'umer.azmi0@gmail.com';
 
@@ -23,7 +23,6 @@ export function App() {
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
   );
   const [activeSection, setActiveSection] = useState('home');
-  const [dockVisible, setDockVisible] = useState(false);
   const [data, setData] = useState<PortfolioData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -88,7 +87,7 @@ export function App() {
     setLoading(true);
     setError(false);
     try {
-      const res = await fetch('/data.json');
+      const res = await fetch(assetUrl('data.json'));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json: PortfolioData = await res.json();
       setData(json);
@@ -112,17 +111,15 @@ export function App() {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const nearBottom = maxScroll > 0 && window.innerHeight + y >= document.documentElement.scrollHeight - 100;
 
-      // Show floating dock once past top hero fold, hide smoothly at footer
-      setDockVisible(y > 360 && !nearBottom);
-
       if (nearBottom && sections.length) {
         setActiveSection(sections[sections.length - 1].id);
         return;
       }
 
       let current = sections[0]?.id || 'home';
+      const triggerY = y + Math.min(260, window.innerHeight * 0.32);
       for (const sec of sections) {
-        if (y >= sec.offsetTop - 180) {
+        if (triggerY >= sec.offsetTop) {
           current = sec.id;
         }
       }
@@ -136,6 +133,8 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <ChapterBackdrop activeSection={activeSection} />
+
       <a
         href="#main"
         className="fixed -top-24 left-4 z-[2000] rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition-[top] focus:top-4"
@@ -181,7 +180,6 @@ export function App() {
       </main>
 
       <Footer />
-      <FloatingDock visible={dockVisible} onCopyEmail={handleCopyEmail} />
       <ToastRegion toasts={toasts} />
     </MotionConfig>
   );

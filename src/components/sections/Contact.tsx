@@ -97,13 +97,16 @@ export function Contact({ onCopyEmail, onNotify }: ContactProps) {
   }
 
   return (
-    <section id="contact" className="py-24">
-      <div className="mx-auto max-w-[1160px] px-6">
+    <section id="contact" className="py-24 lg:py-28">
+      <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
+          index="06"
           kicker="Let's talk"
           titlePrefix="Get In"
           titleAccent="Touch"
           subtitle="Have a project, freelance inquiry, or opportunity in mind? Send a message or reach out directly."
+          curve="pulse"
+          curveLabel="DIRECT LINE"
         />
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
@@ -211,7 +214,7 @@ export function Contact({ onCopyEmail, onNotify }: ContactProps) {
                     placeholder="Your name"
                     autoComplete="name"
                     className={cn(
-                      'w-full rounded-xl border bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:bg-[var(--surface)] focus:outline-none',
+                      'w-full rounded-xl border bg-[var(--surface-2)] px-3.5 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:bg-[var(--surface)] focus:outline-none sm:text-sm',
                       touched.name && !nameValid
                         ? 'border-[var(--danger)] ring-2 ring-[var(--danger-soft)]'
                         : 'border-[var(--border-strong)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)]'
@@ -238,7 +241,7 @@ export function Contact({ onCopyEmail, onNotify }: ContactProps) {
                     placeholder="you@example.com"
                     autoComplete="email"
                     className={cn(
-                      'w-full rounded-xl border bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:bg-[var(--surface)] focus:outline-none',
+                      'w-full rounded-xl border bg-[var(--surface-2)] px-3.5 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:bg-[var(--surface)] focus:outline-none sm:text-sm',
                       touched.email && !emailValid
                         ? 'border-[var(--danger)] ring-2 ring-[var(--danger-soft)]'
                         : 'border-[var(--border-strong)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)]'
@@ -306,7 +309,7 @@ export function Contact({ onCopyEmail, onNotify }: ContactProps) {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Project inquiry, role, collaboration..."
-                    className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
@@ -326,7 +329,7 @@ export function Contact({ onCopyEmail, onNotify }: ContactProps) {
                   onBlur={() => setTouched((t) => ({ ...t, message: true }))}
                   placeholder="Tell me about your project, timeline, or opportunity."
                   className={cn(
-                    'min-h-[120px] w-full resize-y rounded-xl border bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:bg-[var(--surface)] focus:outline-none',
+                    'min-h-[120px] w-full resize-y rounded-xl border bg-[var(--surface-2)] px-3.5 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:bg-[var(--surface)] focus:outline-none sm:text-sm',
                     touched.message && !msgValid
                       ? 'border-[var(--danger)] ring-2 ring-[var(--danger-soft)]'
                       : 'border-[var(--border-strong)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)]'

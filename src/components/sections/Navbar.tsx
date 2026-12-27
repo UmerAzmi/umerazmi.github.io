@@ -43,7 +43,7 @@ export function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 30, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -69,13 +69,13 @@ export function Navbar({
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="fixed top-0 right-0 left-0 z-[1100] h-[2.5px] origin-left bg-gradient-to-r from-[var(--accent)] to-[var(--accent-hover)] pointer-events-none"
+        className="pointer-events-none fixed top-0 right-0 left-0 z-[1100] h-[2px] origin-left bg-gradient-to-r from-[var(--accent)] to-[var(--accent-hover)]"
       />
 
-      <header className="pointer-events-none fixed top-3.5 right-0 left-0 z-[900] px-4 sm:px-5">
+      <header className="pointer-events-none fixed top-3.5 right-0 left-0 z-[900] px-4 sm:px-6">
         <div
           className={cn(
-            'pointer-events-auto mx-auto flex h-[60px] max-w-[1160px] items-center justify-between gap-4 rounded-full border bg-[var(--surface-glass)] pr-3.5 pl-5 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300',
+            'pointer-events-auto mx-auto flex h-[58px] max-w-[1220px] items-center justify-between gap-3 rounded-full border bg-[var(--surface-glass)] pr-2.5 pl-5 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300',
             scrolled
               ? 'border-[var(--border-strong)] shadow-[var(--shadow-md)]'
               : 'border-[var(--border)] shadow-[var(--shadow-sm)]'
@@ -86,7 +86,7 @@ export function Navbar({
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             aria-label="Umer Azmi Home"
-            className="font-display inline-flex shrink-0 items-center gap-2.5 text-xl font-extrabold tracking-wider text-[var(--text)]"
+            className="font-display inline-flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-[0.12em] text-[var(--text)]"
           >
             <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent-glow)]" />
             <span>UA</span>
@@ -94,7 +94,7 @@ export function Navbar({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-0.5 rounded-full border border-[var(--border)] bg-black/5 p-1 lg:flex dark:bg-white/[0.03]"
+            className="hidden items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)]/60 p-1 lg:flex"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -103,7 +103,7 @@ export function Navbar({
                   key={item.id}
                   href={`#${item.id}`}
                   className={cn(
-                    'relative rounded-full px-3 py-1.5 text-[0.84rem] font-medium whitespace-nowrap transition-colors duration-200',
+                    'relative rounded-full px-2.5 py-1.5 text-[0.82rem] font-medium whitespace-nowrap transition-colors duration-200 xl:px-3.5',
                     isActive
                       ? 'text-[var(--accent-fg)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -112,7 +112,7 @@ export function Navbar({
                   {isActive && (
                     <motion.span
                       layoutId="active-nav-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       className="absolute inset-0 z-0 rounded-full bg-[var(--accent)] shadow-[0_4px_14px_var(--accent-glow)]"
                     />
                   )}
@@ -127,7 +127,7 @@ export function Navbar({
               <Dropdown triggerLabel="Connect">
                 {(close) => (
                   <div>
-                    <div className="font-mono-code px-2.5 pt-1.5 pb-1 text-[0.7rem] font-semibold uppercase tracking-widest text-[var(--text-subtle)]">
+                    <div className="font-mono-code px-2.5 pt-1.5 pb-1 text-[0.68rem] font-semibold uppercase tracking-widest text-[var(--text-subtle)]">
                       Quick Actions
                     </div>
                     <button
@@ -229,7 +229,7 @@ export function Navbar({
               exit={{ x: '105%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 34 }}
               aria-label="Mobile navigation"
-              className="fixed top-3 right-3 bottom-3 z-[990] flex w-[min(320px,calc(100vw-24px))] flex-col justify-between rounded-3xl border border-[var(--border-strong)] bg-[var(--surface)] p-5 shadow-[var(--shadow-lg)]"
+              className="fixed top-3 right-3 bottom-3 z-[990] flex w-[min(320px,calc(100vw-24px))] flex-col justify-between rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-solid)] p-5 shadow-[var(--shadow-lg)]"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">

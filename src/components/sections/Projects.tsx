@@ -11,12 +11,15 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  ChevronDown,
+  Sparkles,
 } from 'lucide-react';
 import type { ProjectItem, ProjectStatus } from '../../types/portfolio';
 import { SpotlightCard } from '../ui/SpotlightCard';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Dropdown } from '../ui/Dropdown';
-import { cn } from '../../lib/utils';
+import { assetUrl, cn } from '../../lib/utils';
 
 const STATUS_TABS: { key: 'all' | ProjectStatus; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -32,6 +35,50 @@ const STACK_OPTIONS = [
   { key: 'web', label: 'JavaScript / React / Next.js', short: 'Web' },
   { key: 'automation', label: 'Playwright / Chrome MV3', short: 'Automation' },
   { key: 'data', label: 'Data / NLP / SQL', short: 'Data' },
+];
+
+interface StageTheme {
+  accent: string;
+  ribbon: string;
+  dot: string;
+}
+
+const STAGE_THEMES: StageTheme[] = [
+  {
+    accent: 'rgba(217, 75, 75, 0.36)',
+    ribbon: 'linear-gradient(122deg, transparent 15%, rgba(217, 75, 75, 0.42) 47%, rgba(244, 114, 114, 0.14) 62%, transparent 80%)',
+    dot: '#d94b4b',
+  },
+  {
+    accent: 'rgba(16, 185, 129, 0.34)',
+    ribbon: 'linear-gradient(122deg, transparent 15%, rgba(16, 185, 129, 0.38) 47%, rgba(45, 212, 191, 0.14) 62%, transparent 80%)',
+    dot: '#10b981',
+  },
+  {
+    accent: 'rgba(168, 85, 247, 0.32)',
+    ribbon: 'linear-gradient(122deg, transparent 15%, rgba(168, 85, 247, 0.36) 47%, rgba(236, 72, 153, 0.14) 62%, transparent 80%)',
+    dot: '#a855f7',
+  },
+  {
+    accent: 'rgba(244, 63, 94, 0.34)',
+    ribbon: 'linear-gradient(122deg, transparent 15%, rgba(244, 63, 94, 0.38) 47%, rgba(251, 146, 60, 0.14) 62%, transparent 80%)',
+    dot: '#f43f5e',
+  },
+  {
+    accent: 'rgba(14, 165, 233, 0.34)',
+    ribbon: 'linear-gradient(122deg, transparent 15%, rgba(14, 165, 233, 0.38) 47%, rgba(45, 212, 191, 0.14) 62%, transparent 80%)',
+    dot: '#0ea5e9',
+  },
+  {
+    accent: 'rgba(234, 179, 8, 0.32)',
+    ribbon: 'linear-gradient(122deg, transparent 15%, rgba(234, 179, 8, 0.34) 47%, rgba(249, 115, 22, 0.14) 62%, transparent 80%)',
+    dot: '#eab308',
+  },
+  {
+    accent: 'rgba(59, 130, 246, 0.34)',
+    ribbon: 'linear-gradient(122deg, transparent 15%, rgba(59, 130, 246, 0.38) 47%, rgba(99, 102, 241, 0.14) 62%, transparent 80%)',
+    dot: '#3b82f6',
+  },
 ];
 
 function getStatusBadge(status: ProjectStatus) {
@@ -57,6 +104,23 @@ function getStatusBadge(status: ProjectStatus) {
         cls: 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]',
       };
   }
+}
+
+function getNoLinkLabel(project: ProjectItem) {
+  if (project.linkLabel) return project.linkLabel;
+  if (project.video) return 'Demo Video';
+  if (project.status === 'in development') return 'In Development';
+  return 'Internal Team Tool';
+}
+
+function getModalNoLinkLabel(project: ProjectItem) {
+  if (project.linkLabel) {
+    return project.linkLabel === 'Internal Team Tool'
+      ? 'Internal team production tool'
+      : project.linkLabel;
+  }
+  if (project.video) return 'Demo video preview only';
+  return 'Internal team production tool';
 }
 
 function matchesStack(project: ProjectItem, stack: string) {
@@ -90,11 +154,14 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
   const [statusFilter, setStatusFilter] = useState<'all' | ProjectStatus>('all');
   const [stackFilter, setStackFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [spotlightIdx, setSpotlightIdx] = useState(0);
+  const [switchDir, setSwitchDir] = useState<1 | -1>(1);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [scrollRatio, setScrollRatio] = useState(0);
   const [thumbRatio, setThumbRatio] = useState(0.35);
 
+  const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollbarTrackRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -108,6 +175,38 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
     });
   }, [projects, statusFilter, stackFilter]);
 
+  const spotlightItems = useMemo(() => {
+    if (!projects) return [];
+    return projects.filter((p) => p.image || p.video);
+  }, [projects]);
+
+  const safeSpotlightIdx =
+    spotlightItems.length > 0 ? spotlightIdx % spotlightItems.length : 0;
+  const activeSpotlight = spotlightItems[safeSpotlightIdx] || null;
+  const activeTheme = STAGE_THEMES[safeSpotlightIdx % STAGE_THEMES.length];
+
+  function stepSpotlight(dir: 1 | -1) {
+    if (!spotlightItems.length) return;
+    setSwitchDir(dir);
+    setSpotlightIdx((prev) => (prev + dir + spotlightItems.length) % spotlightItems.length);
+  }
+
+  function jumpSpotlight(nextIdx: number) {
+    if (nextIdx === safeSpotlightIdx) return;
+    setSwitchDir(nextIdx > safeSpotlightIdx ? 1 : -1);
+    setSpotlightIdx(nextIdx);
+  }
+
+  function focusInSpotlight(project: ProjectItem) {
+    const idx = spotlightItems.findIndex((p) => p.title === project.title);
+    if (idx !== -1) {
+      jumpSpotlight(idx);
+      stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      setSelectedProject(project);
+    }
+  }
+
   const updateScrollState = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -115,7 +214,9 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
     setCanScrollLeft(el.scrollLeft > 8);
     setCanScrollRight(max - el.scrollLeft > 8);
     setScrollRatio(max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0);
-    setThumbRatio(el.scrollWidth > 0 ? Math.min(1, Math.max(0.18, el.clientWidth / el.scrollWidth)) : 1);
+    setThumbRatio(
+      el.scrollWidth > 0 ? Math.min(1, Math.max(0.18, el.clientWidth / el.scrollWidth)) : 1
+    );
   }, []);
 
   useEffect(() => {
@@ -170,20 +271,354 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
 
   const currentStack = STACK_OPTIONS.find((s) => s.key === stackFilter) ?? STACK_OPTIONS[0];
 
+  // Adjacent indices for orbital / arc switcher stack (Nike showcase inspiration)
+  const visibleThumbIndices = useMemo(() => {
+    const n = spotlightItems.length;
+    if (n <= 4) return spotlightItems.map((_, i) => i);
+    return [
+      (safeSpotlightIdx - 1 + n) % n,
+      safeSpotlightIdx,
+      (safeSpotlightIdx + 1) % n,
+      (safeSpotlightIdx + 2) % n,
+    ];
+  }, [spotlightItems, safeSpotlightIdx]);
+
   return (
     <section
       id="projects"
-      className="border-y border-[var(--border)] bg-[var(--bg-alt)] py-24"
+      className="border-y border-[var(--border)] py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1160px] px-6">
+      <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
+          index="05"
           kicker="Selected work"
           titlePrefix="My"
           titleAccent="Projects"
-          subtitle="Scroll through live web apps, enterprise automation tools, and Python experiments. Click any card for details."
+          subtitle="Switch featured builds on the showcase stage below, or scroll the full gallery by status and stack."
+          curve="ramp"
+          curveLabel="FEATURED STAGE"
         />
 
-        {/* Controls */}
+        {/* NIKE-INSPIRED INTERACTIVE SPOTLIGHT STAGE */}
+        {!loading && !error && activeSpotlight && (
+          <div
+            ref={stageRef}
+            tabIndex={0}
+            aria-label="Featured project spotlight switcher"
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                stepSpotlight(1);
+              }
+              if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                stepSpotlight(-1);
+              }
+            }}
+            className="relative mb-12 overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[#08080b] text-[#f5f4f0] shadow-[var(--shadow-lg)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          >
+            {/* Diagonal architectural grid + dynamic swoosh ribbon */}
+            <div aria-hidden="true" className="stage-diagonal-grid pointer-events-none absolute inset-0 opacity-40" />
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`ribbon-${safeSpotlightIdx}`}
+                initial={{ opacity: 0, x: switchDir * -90, scale: 1.05 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: switchDir * 90, scale: 0.96 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute -inset-x-[18%] -inset-y-[12%]"
+                style={{ background: activeTheme.ribbon }}
+              />
+            </AnimatePresence>
+
+            {/* Giant low-contrast background watermark of active project year */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none"
+            >
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={`wm-${activeSpotlight.title}`}
+                  initial={{ opacity: 0, y: switchDir * 28 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: switchDir * -28 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-display text-[clamp(7rem,22vw,18rem)] leading-none font-extrabold tracking-[-0.04em] text-white/[0.075] tabular-nums"
+                >
+                  {activeSpotlight.year || 'WORK'}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+
+            <div className="relative z-10 grid min-h-[420px] grid-cols-1 items-center gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.25fr)_auto] lg:gap-8 lg:p-10">
+              {/* Left Column: Active Project Details & Swatches */}
+              <div className="flex flex-col justify-between gap-5">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`meta-${activeSpotlight.title}`}
+                    initial={{ opacity: 0, y: switchDir * 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: switchDir * -14 }}
+                    transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-4"
+                  >
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span
+                        className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[0.7rem] font-semibold text-white backdrop-blur-md"
+                      >
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: activeTheme.dot }}
+                        />
+                        {getStatusBadge(activeSpotlight.status).label}
+                      </span>
+                      {activeSpotlight.year && (
+                        <span className="font-mono-code rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[0.7rem] font-semibold text-white/80">
+                          {activeSpotlight.year}
+                        </span>
+                      )}
+                      <span className="font-mono-code text-[0.68rem] uppercase tracking-[0.14em] text-white/45">
+                        {String(safeSpotlightIdx + 1).padStart(2, '0')} / {String(spotlightItems.length).padStart(2, '0')}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display pb-1 text-[clamp(1.38rem,2.25vw,1.95rem)] leading-[1.2] font-extrabold text-white">
+                      {activeSpotlight.title}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-white/75">
+                      {activeSpotlight.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeSpotlight.technologies.slice(0, 5).map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono-code rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-0.5 text-[0.7rem] text-white/75"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      {activeSpotlight.link ? (
+                        <a
+                          href={activeSpotlight.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-display inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-xs font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5"
+                          style={{ backgroundColor: activeTheme.dot }}
+                        >
+                          <span>View Live</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="font-mono-code inline-flex h-10 items-center rounded-full border border-white/15 bg-white/[0.07] px-4 text-xs text-white/80">
+                          {getNoLinkLabel(activeSpotlight)}
+                        </span>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(activeSpotlight)}
+                        className="font-display inline-flex h-10 items-center rounded-full border border-white/20 bg-white/[0.05] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/12"
+                      >
+                        Details
+                      </button>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Colorway-style Swatch Dots + Prev/Next */}
+                <div className="flex items-center gap-3 pt-2">
+                  <div className="flex items-center gap-1.5" role="tablist" aria-label="Spotlight project selector">
+                    {spotlightItems.map((item, idx) => {
+                      const active = idx === safeSpotlightIdx;
+                      const dotColor = STAGE_THEMES[idx % STAGE_THEMES.length].dot;
+                      return (
+                        <button
+                          key={item.title}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          aria-label={`Spotlight ${item.title}`}
+                          onClick={() => jumpSpotlight(idx)}
+                          className={cn(
+                            'h-2.5 rounded-full transition-all duration-300',
+                            active ? 'w-7 opacity-100' : 'w-2.5 opacity-45 hover:opacity-80'
+                          )}
+                          style={{ backgroundColor: dotColor }}
+                        />
+                      );
+                    })}
+                  </div>
+                  <div className="ml-auto flex items-center gap-1.5 lg:hidden">
+                    <button
+                      type="button"
+                      onClick={() => stepSpotlight(-1)}
+                      aria-label="Previous featured project"
+                      className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white hover:bg-white/15"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepSpotlight(1)}
+                      aria-label="Next featured project"
+                      className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white hover:bg-white/15"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Center Column: Floating Angled Media Preview */}
+              <div className="relative flex items-center justify-center py-2">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-4 rounded-full opacity-50 blur-3xl transition-colors duration-500"
+                  style={{ background: activeTheme.accent }}
+                />
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`stage-media-${activeSpotlight.title}`}
+                    initial={{
+                      opacity: 0,
+                      x: switchDir * 52,
+                      scale: 0.9,
+                      rotate: switchDir * 3,
+                    }}
+                    animate={{ opacity: 1, x: 0, scale: 1, rotate: -1 }}
+                    exit={{
+                      opacity: 0,
+                      x: switchDir * -52,
+                      scale: 0.92,
+                      rotate: switchDir * -3,
+                    }}
+                    whileHover={{ scale: 1.025, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                    onClick={() => setSelectedProject(activeSpotlight)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open details for ${activeSpotlight.title}`}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedProject(activeSpotlight);
+                      }
+                    }}
+                    className="group/stage relative aspect-[16/10] w-full max-w-[520px] cursor-pointer overflow-hidden rounded-2xl border border-white/20 bg-[#0d0d12] shadow-[0_28px_64px_rgba(0,0,0,0.65)]"
+                  >
+                    {activeSpotlight.video ? (
+                      <video
+                        src={assetUrl(activeSpotlight.video)}
+                        poster={
+                          activeSpotlight.image
+                            ? assetUrl(activeSpotlight.image)
+                            : undefined
+                        }
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="h-full w-full object-cover"
+                      />
+                    ) : activeSpotlight.image ? (
+                      <img
+                        src={assetUrl(activeSpotlight.image)}
+                        alt={`${activeSpotlight.title} spotlight preview`}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : null}
+
+                    <span className="font-mono-code absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[0.7rem] font-semibold text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/stage:opacity-100">
+                      <Maximize2 className="h-3 w-3" /> Open Details
+                    </span>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Right Column: Vertical Arc / Diagonal Thumbnail Switcher (desktop) */}
+              <div className="hidden flex-col items-center gap-2.5 lg:flex">
+                <button
+                  type="button"
+                  onClick={() => stepSpotlight(-1)}
+                  aria-label="Previous featured project"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 transition-colors hover:border-white/35 hover:text-white"
+                >
+                  <ChevronUp className="h-4 w-4" />
+                </button>
+
+                <div className="relative flex flex-col gap-2.5 py-1">
+                  {visibleThumbIndices.map((idx, pos) => {
+                    const item = spotlightItems[idx];
+                    const isActive = idx === safeSpotlightIdx;
+                    const theme = STAGE_THEMES[idx % STAGE_THEMES.length];
+                    const arcShift = pos === 0 || pos === 3 ? 'translate-x-2' : 'translate-x-0';
+                    return (
+                      <motion.button
+                        key={`${item.title}-${pos}`}
+                        type="button"
+                        onClick={() => jumpSpotlight(idx)}
+                        whileHover={{ scale: 1.07 }}
+                        whileTap={{ scale: 0.95 }}
+                        aria-label={`Select ${item.title}`}
+                        className={cn(
+                          'relative h-[54px] w-[88px] overflow-hidden rounded-xl border bg-[#121218] transition-all duration-300',
+                          arcShift,
+                          isActive
+                            ? 'scale-105 opacity-100 shadow-lg'
+                            : 'border-white/15 opacity-50 hover:opacity-90'
+                        )}
+                        style={{
+                          borderColor: isActive ? theme.dot : undefined,
+                        }}
+                      >
+                        {item.image ? (
+                          <>
+                            <img
+                              src={assetUrl(item.image)}
+                              alt=""
+                              aria-hidden="true"
+                              className="h-full w-full object-cover"
+                            />
+                            {item.video && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute right-1 bottom-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-black/75 text-white shadow-sm backdrop-blur-xs"
+                              >
+                                <Play className="ml-[1px] h-2.5 w-2.5 fill-current" />
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-white/10 to-white/[0.02]">
+                            <Play className="h-4 w-4 text-white/80" />
+                          </div>
+                        )}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => stepSpotlight(1)}
+                  aria-label="Next featured project"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 transition-colors hover:border-white/35 hover:text-white"
+                >
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Controls for Full Horizontal Gallery */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div
             className="flex flex-wrap items-center gap-2"
@@ -344,15 +779,10 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
               <AnimatePresence mode="popLayout">
                 {filtered.map((project, i) => {
                   const badge = getStatusBadge(project.status);
-                  const imgPath = project.image ? `/${project.image.replace(/^\.\//, '')}` : null;
-                  const videoPath = project.video ? `/${project.video.replace(/^\.\//, '')}` : null;
-                  const noLinkTag = project.linkLabel
-                    ? project.linkLabel
-                    : project.video
-                      ? 'Demo Video'
-                      : project.status === 'in development'
-                        ? 'In Development'
-                        : 'Internal Team Tool';
+                  const imgPath = project.image ? assetUrl(project.image) : null;
+                  const videoPath = project.video ? assetUrl(project.video) : null;
+                  const noLinkTag = getNoLinkLabel(project);
+                  const canSpotlight = Boolean(project.image || project.video);
 
                   return (
                     <motion.div
@@ -361,7 +791,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                       initial={{ opacity: 0, x: 24, scale: 0.97 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.32, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.32, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
                       className="flex w-[84vw] shrink-0 snap-start sm:w-[372px] lg:w-[388px]"
                     >
                       <SpotlightCard
@@ -434,7 +864,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                             ) : (
                               <div className="placeholder-hatched flex h-full w-full flex-col items-center justify-center gap-2.5 text-[var(--text-subtle)]">
                                 <Code2 className="h-9 w-9 text-[var(--accent)]" />
-                                <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs">
+                                <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-solid)] px-3 py-1 text-xs">
                                   GitHub Repository Index
                                 </span>
                               </div>
@@ -470,7 +900,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                                 </span>
                               ))}
                             </div>
-                            <div className="mt-1 flex items-center gap-2.5 border-t border-[var(--border)] pt-3.5">
+                            <div className="mt-1 flex items-center gap-2 border-t border-[var(--border)] pt-3.5">
                               {project.link ? (
                                 <a
                                   href={project.link}
@@ -493,6 +923,17 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                               >
                                 Details
                               </button>
+                              {canSpotlight && (
+                                <button
+                                  type="button"
+                                  onClick={() => focusInSpotlight(project)}
+                                  aria-label={`Spotlight ${project.title}`}
+                                  title="Show in spotlight stage"
+                                  className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-subtle)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                                >
+                                  <Sparkles className="h-3.5 w-3.5" />
+                                </button>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -579,7 +1020,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-              className="max-h-[90vh] w-full max-w-[720px] overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-[var(--shadow-lg)]"
+              className="max-h-[90vh] w-full max-w-[720px] overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-solid)] shadow-[var(--shadow-lg)]"
             >
               <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-4">
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -620,10 +1061,10 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
               <div className="flex aspect-video max-h-[44vh] w-full items-center justify-center overflow-hidden border-b border-[var(--border)] bg-[#09090c]">
                 {selectedProject.video ? (
                   <video
-                    src={`/${selectedProject.video.replace(/^\.\//, '')}`}
+                    src={assetUrl(selectedProject.video)}
                     poster={
                       selectedProject.image
-                        ? `/${selectedProject.image.replace(/^\.\//, '')}`
+                        ? assetUrl(selectedProject.image)
                         : undefined
                     }
                     controls
@@ -635,14 +1076,14 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                   />
                 ) : selectedProject.image ? (
                   <img
-                    src={`/${selectedProject.image.replace(/^\.\//, '')}`}
+                    src={assetUrl(selectedProject.image)}
                     alt={`${selectedProject.title} preview`}
                     className="h-full w-full object-contain"
                   />
                 ) : (
                   <div className="placeholder-hatched flex h-full w-full flex-col items-center justify-center gap-3 text-[var(--text-subtle)]">
                     <Code2 className="h-10 w-10 text-[var(--accent)]" />
-                    <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs">
+                    <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-solid)] px-3 py-1 text-xs">
                       Browse repositories on GitHub
                     </span>
                   </div>
@@ -683,13 +1124,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                     </a>
                   ) : (
                     <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-[var(--text-muted)]">
-                      {selectedProject.linkLabel
-                        ? selectedProject.linkLabel === 'Internal Team Tool'
-                          ? 'Internal team production tool'
-                          : selectedProject.linkLabel
-                        : selectedProject.video
-                          ? 'Demo video preview only'
-                          : 'Internal team production tool'}
+                      {getModalNoLinkLabel(selectedProject)}
                     </span>
                   )}
                 </div>
