@@ -37,7 +37,7 @@
         "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Python", "Cloudflare R2"],
         "link": "https://umerazmi.github.io/ua-music/",
         "image": "images/projects/ua-music.png",
-        "video": null,
+        "video": "videos/ua-music-demo.mp4",
         "status": "personal",
         "year": "2026"
       },
