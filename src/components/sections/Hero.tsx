@@ -24,12 +24,12 @@ import { IndustrialMark } from '../ui/IndustrialMark';
 import { assetUrl } from '../../lib/utils';
 
 const ROLES = [
-  'Web Developer',
   'Software Developer',
   'Python Developer',
   'AI Developer',
-  'Data Analyst',
+  'Web Developer',
   'SQL Developer',
+  'Data Analyst',
 ];
 
 const LOOKS = {
@@ -322,7 +322,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
                 transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 className="font-display mb-4 flex min-h-[2.6rem] flex-wrap items-center justify-center gap-2 text-[clamp(1.22rem,2.2vw,1.6rem)] font-bold lg:justify-start"
               >
-                <span>I&apos;m {/^[aeiou]/i.test(ROLES[roleIdx]) ? 'an' : 'a'}</span>
+                <span>I&apos;m a</span>
                 <span className="relative inline-flex py-1 text-[var(--accent)]">
                   <AnimatePresence mode="wait">
                     <motion.span
