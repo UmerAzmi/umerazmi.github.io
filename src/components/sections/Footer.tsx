@@ -4,7 +4,7 @@ import { Tooltip } from '../ui/Tooltip';
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] pt-12 pb-6 backdrop-blur-sm">
+    <footer className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] pt-12 pb-6 md:backdrop-blur-sm">
       <div className="relative z-10 mx-auto max-w-[1220px] px-6">
         <div className="flex flex-col items-center justify-between gap-5 pb-10 text-center sm:flex-row sm:text-left">
           <a

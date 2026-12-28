@@ -18,11 +18,11 @@ export function ChapterBackdrop({ activeSection }: ChapterBackdropProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 transition-[background-color] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+      className="pointer-events-none fixed -top-36 right-0 -bottom-36 left-0 -z-10 transform-gpu transition-[background-color] duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
       style={{ backgroundColor: bg }}
     >
-      {/* Subtle architectural hairline blueprint noise */}
-      <div className="editorial-grain absolute inset-0 opacity-[0.035]" />
+      {/* Grain texture rendered on md+ only so mobile GPUs don't re-rasterize dots during chapter fades */}
+      <div className="editorial-grain absolute inset-0 hidden opacity-[0.035] md:block" />
     </div>
   );
 }

@@ -221,6 +221,23 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   animation: border-beam-run 3.2s linear infinite;
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .group:hover .border-beam-ring {
+    animation-play-state: running;
+  }
+}
+
+.orbit-ring-glow {
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .orbit-ring-glow {
+    filter: drop-shadow(0 0 10px var(--accent-glow));
+  }
 }
 
 /* Magic UI Marquee */
@@ -237,12 +254,14 @@
 .marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll 34s linear infinite;
 }
 
 .marquee-track--reverse {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll-reverse 38s linear infinite;
 }
 

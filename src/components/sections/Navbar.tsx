@@ -75,7 +75,7 @@ export function Navbar({
       <header className="pointer-events-none fixed top-3.5 right-0 left-0 z-[900] px-4 sm:px-6">
         <div
           className={cn(
-            'pointer-events-auto mx-auto flex h-[58px] max-w-[1220px] items-center justify-between gap-3 rounded-full border bg-[var(--surface-glass)] pr-2.5 pl-5 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300',
+            'pointer-events-auto mx-auto flex h-[58px] max-w-[1220px] items-center justify-between gap-3 rounded-full border bg-[var(--surface-glass)] pr-2.5 pl-5 backdrop-blur-md transition-all duration-300 md:backdrop-blur-xl md:backdrop-saturate-150',
             scrolled
               ? 'border-[var(--border-strong)] shadow-[var(--shadow-md)]'
               : 'border-[var(--border)] shadow-[var(--shadow-sm)]'

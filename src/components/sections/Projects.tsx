@@ -251,7 +251,9 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
   function scrollTrack(direction: -1 | 1) {
     const el = trackRef.current;
     if (!el) return;
-    const step = Math.min(420, el.clientWidth * 0.85);
+    const firstCard = el.querySelector<HTMLElement>('[data-project-card]');
+    const gap = window.innerWidth < 640 ? 16 : 24;
+    const step = firstCard ? firstCard.offsetWidth + gap : Math.min(412, el.clientWidth * 0.85);
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   }
 
@@ -482,7 +484,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
               <div className="relative flex items-center justify-center py-2">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-4 rounded-full opacity-50 blur-3xl transition-colors duration-500"
+                  className="pointer-events-none absolute -inset-4 transform-gpu rounded-full opacity-45 blur-2xl transition-colors duration-500 md:opacity-50 md:blur-3xl"
                   style={{ background: activeTheme.accent }}
                 />
 
@@ -631,9 +633,9 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
         )}
 
         {/* Controls for Full Horizontal Gallery */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <div
-            className="flex flex-wrap items-center gap-2"
+            className="projects-scroll-track -mx-6 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0"
             role="tablist"
             aria-label="Filter projects by status"
           >
@@ -647,7 +649,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                   aria-selected={active}
                   onClick={() => setStatusFilter(tab.key)}
                   className={cn(
-                    'font-display relative h-9.5 rounded-full border px-4 text-sm font-semibold transition-colors',
+                    'font-display relative h-9 shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[0.78rem] font-semibold transition-colors sm:h-9.5 sm:px-4 sm:text-sm',
                     active
                       ? 'border-[var(--accent)] text-[var(--accent-fg)]'
                       : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
@@ -666,8 +668,13 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
             })}
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <Dropdown triggerLabel={`Stack: ${currentStack.short}`}>
+          <div className="flex w-full items-center gap-2.5 sm:w-auto sm:shrink-0">
+            <Dropdown
+              triggerLabel={`Stack: ${currentStack.short}`}
+              className="w-full sm:w-auto"
+              triggerClassName="w-full sm:w-auto"
+              menuClassName="w-full sm:w-auto min-w-[220px]"
+            >
               {(close) => (
                 <div>
                   <div className="font-mono-code px-2.5 pt-1.5 pb-1 text-[0.7rem] font-semibold uppercase tracking-widest text-[var(--text-subtle)]">
@@ -786,7 +793,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                 if (e.key === 'ArrowRight') scrollTrack(1);
                 if (e.key === 'ArrowLeft') scrollTrack(-1);
               }}
-              className="projects-scroll-track flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto scroll-smooth pt-2 pb-4 focus:outline-none"
+              className="projects-scroll-track -mx-6 flex snap-x snap-mandatory scroll-pl-6 items-stretch gap-4 overflow-x-auto scroll-smooth px-6 pt-2 pb-4 focus:outline-none sm:mx-0 sm:scroll-pl-0 sm:gap-6 sm:px-0"
             >
               <AnimatePresence mode="popLayout">
                 {filtered.map((project, i) => {
@@ -799,12 +806,13 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                   return (
                     <motion.div
                       key={project.title}
+                      data-project-card=""
                       layout
                       initial={{ opacity: 0, x: 24, scale: 0.97 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.32, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex w-[84vw] shrink-0 snap-start sm:w-[372px] lg:w-[388px]"
+                      transition={{ duration: 0.3, delay: i * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex w-[82vw] shrink-0 snap-start sm:w-[372px] lg:w-[388px]"
                     >
                       <SpotlightCard
                         featuredBeam={project.status === 'live' || i === 0}
@@ -840,7 +848,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                             <div className="absolute top-3 left-3 z-10">
                               <span
                                 className={cn(
-                                  'font-mono-code inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold backdrop-blur-md',
+                                  'font-mono-code inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold md:backdrop-blur-md',
                                   badge.cls
                                 )}
                               >
@@ -885,7 +893,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                               </div>
                             )}
 
-                            <span className="font-mono-code absolute right-2.5 bottom-2.5 z-10 inline-flex translate-y-1 items-center gap-1.5 rounded-full bg-black/80 px-2.5 py-1 text-[0.7rem] font-semibold text-white opacity-0 backdrop-blur-md transition-all duration-200 group-hover/media:translate-y-0 group-hover/media:opacity-100">
+                            <span className="font-mono-code absolute right-2.5 bottom-2.5 z-10 hidden translate-y-1 items-center gap-1.5 rounded-full bg-black/80 px-2.5 py-1 text-[0.7rem] font-semibold text-white opacity-0 transition-all duration-200 group-hover/media:translate-y-0 group-hover/media:opacity-100 md:inline-flex md:backdrop-blur-md">
                               <Maximize2 className="h-3 w-3" /> Preview
                             </span>
                           </div>
@@ -927,7 +935,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                                   <ExternalLink className="h-3.5 w-3.5" />
                                 </a>
                               ) : (
-                                <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-[var(--text-muted)]">
+                                <span className="font-mono-code whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-[0.72rem] text-[var(--text-muted)] sm:px-3 sm:text-xs">
                                   {noLinkTag}
                                 </span>
                               )}

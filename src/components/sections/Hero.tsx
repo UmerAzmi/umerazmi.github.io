@@ -141,16 +141,16 @@ export function Hero({ onCopyEmail }: HeroProps) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <div className="hero-grid-pattern absolute inset-0" />
 
-          {/* Cursor ambient glow strictly underneath content */}
+          {/* Cursor ambient glow strictly underneath content (desktop hover devices only) */}
           <motion.div
-            className="absolute inset-0 opacity-75"
+            className="absolute inset-0 hidden opacity-75 md:block"
             style={{ background: heroSpotlight }}
           />
 
           {/* Diagonal swoosh light sweep (shifts with Suit/Coat look) */}
           <motion.div
             style={{ y: ribbonY }}
-            className="absolute inset-x-[-20%] inset-y-[-10%]"
+            className="absolute inset-x-[-20%] inset-y-[-10%] will-change-transform"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -169,19 +169,19 @@ export function Hero({ onCopyEmail }: HeroProps) {
           <div className="absolute inset-0 flex flex-col justify-center select-none">
             <motion.div
               style={{ x: wmTopX }}
-              className="font-display text-[clamp(4.8rem,22vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[var(--watermark)]"
+              className="font-display will-change-transform text-[clamp(4.8rem,22vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[var(--watermark)]"
             >
               UMER
             </motion.div>
             <motion.div
               style={{ x: wmBotX }}
-              className="font-display self-end text-[clamp(4.8rem,22vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[var(--watermark)]"
+              className="font-display will-change-transform self-end text-[clamp(4.8rem,22vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[var(--watermark)]"
             >
               AZMI
             </motion.div>
           </div>
 
-          <div className="absolute -top-24 -right-16 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,var(--accent-glow)_0%,transparent_66%)] opacity-25 blur-3xl" />
+          <div className="absolute -top-24 -right-16 hidden h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,var(--accent-glow)_0%,transparent_66%)] opacity-25 blur-3xl md:block" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1220px] px-6">
@@ -192,7 +192,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               style={{ perspective: 950, y: portraitScrollY, scale: portraitScrollScale }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center will-change-transform"
             >
               <motion.div
                 onMouseEnter={() => setPortraitHovered(true)}
@@ -201,7 +201,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
                 style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
                 className="relative h-[clamp(256px,31vw,400px)] w-[clamp(256px,31vw,400px)] rounded-full"
               >
-                {/* Directional Tilt-Reactive Crimson Glow (strictly underneath portrait) */}
+                {/* Directional Tilt-Reactive Crimson Glow (desktop hover only, strictly underneath portrait) */}
                 <motion.div
                   aria-hidden="true"
                   animate={{ opacity: portraitHovered ? 1 : 0 }}
@@ -211,7 +211,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
                     y: glowOffsetY,
                     background: activeLook.glow,
                   }}
-                  className="pointer-events-none absolute -inset-10 z-0 rounded-full blur-2xl"
+                  className="pointer-events-none absolute -inset-10 z-0 hidden rounded-full blur-2xl md:block"
                 />
 
                 {/* Subtle counter-rotating hairline outer orbit */}
@@ -219,15 +219,15 @@ export function Hero({ onCopyEmail }: HeroProps) {
                   aria-hidden="true"
                   animate={{ rotate: -360 }}
                   transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
-                  className="pointer-events-none absolute -inset-[22px] z-0 rounded-full border border-dashed border-[var(--accent-border)] opacity-50"
+                  className="pointer-events-none absolute -inset-[22px] z-0 rounded-full border border-dashed border-[var(--accent-border)] opacity-50 will-change-transform"
                 />
 
-                {/* Thin precision glowing arc */}
+                {/* Thin precision glowing arc (drop-shadow on md+ only for smooth mobile FPS) */}
                 <motion.div
                   aria-hidden="true"
                   animate={{ rotate: 360 }}
                   transition={{ repeat: Infinity, duration: 9, ease: 'linear' }}
-                  className="pointer-events-none absolute -inset-[12px] z-0 rounded-full opacity-95"
+                  className="orbit-ring-glow pointer-events-none absolute -inset-[12px] z-0 rounded-full opacity-95"
                   style={{
                     padding: '3px',
                     background:
@@ -235,7 +235,6 @@ export function Hero({ onCopyEmail }: HeroProps) {
                     WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
                     WebkitMaskComposite: 'xor',
                     maskComposite: 'exclude',
-                    filter: 'drop-shadow(0 0 10px var(--accent-glow))',
                   }}
                 />
 
@@ -295,7 +294,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
                 <Tooltip content="Open to full-time & freelance collaborations">
                   <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--accent-border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-muted)] shadow-[var(--shadow-sm)]">
                     <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--success)] opacity-75" />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--success)] opacity-75 motion-reduce:animate-none" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--success)]" />
                     </span>
                     <span>Available for new projects</span>
@@ -307,9 +306,9 @@ export function Hero({ onCopyEmail }: HeroProps) {
               </motion.div>
 
               <motion.h1
-                initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.52, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="font-display mb-3.5 pb-1 text-[clamp(2.35rem,4.3vw,3.65rem)] leading-[1.12] font-extrabold tracking-tight"
               >
                 Hi, I&apos;m
@@ -328,10 +327,10 @@ export function Hero({ onCopyEmail }: HeroProps) {
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={ROLES[roleIdx]}
-                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     >
                       {ROLES[roleIdx]}
                     </motion.span>
@@ -465,7 +464,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
                 key={item.label}
                 whileHover={{ y: -2 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-center shadow-[var(--shadow-sm)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--accent-border)] lg:text-left"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-center shadow-[var(--shadow-sm)] transition-colors duration-200 hover:border-[var(--accent-border)] md:backdrop-blur-sm lg:text-left"
               >
                 <div className="font-mono-code mb-1.5 text-[0.7rem] uppercase tracking-wider text-[var(--text-subtle)]">
                   {item.label}

@@ -5,6 +5,7 @@ import { cn } from '../../lib/utils';
 
 interface DropdownProps {
   triggerLabel: string;
+  className?: string;
   triggerClassName?: string;
   menuClassName?: string;
   align?: 'left' | 'right';
@@ -13,6 +14,7 @@ interface DropdownProps {
 
 export function Dropdown({
   triggerLabel,
+  className,
   triggerClassName,
   menuClassName,
   align = 'right',
@@ -39,7 +41,7 @@ export function Dropdown({
   }, []);
 
   return (
-    <div ref={rootRef} className="relative inline-block">
+    <div ref={rootRef} className={cn('relative inline-block', className)}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
