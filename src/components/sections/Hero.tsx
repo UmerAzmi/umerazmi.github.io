@@ -27,9 +27,9 @@ const ROLES = [
   'Web Developer',
   'Software Developer',
   'Python Developer',
-  'Front-End Developer',
+  'AI Developer',
   'Data Analyst',
-  'JS Developer',
+  'SQL Developer',
 ];
 
 const LOOKS = {
