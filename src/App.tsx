@@ -105,30 +105,61 @@ export function App() {
 
   useEffect(() => {
     const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')];
+    let metrics = sections.map((sec) => ({ id: sec.id, top: sec.offsetTop }));
+    let docHeight = document.documentElement.scrollHeight;
+    let rafId = 0;
 
-    const onScroll = () => {
+    const measure = () => {
+      metrics = sections.map((sec) => ({ id: sec.id, top: sec.offsetTop }));
+      docHeight = document.documentElement.scrollHeight;
+    };
+
+    const updateActive = () => {
+      rafId = 0;
       const y = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const nearBottom = maxScroll > 0 && window.innerHeight + y >= document.documentElement.scrollHeight - 100;
+      const vh = window.innerHeight;
+      const maxScroll = docHeight - vh;
+      const nearBottom = maxScroll > 0 && vh + y >= docHeight - 100;
 
-      if (nearBottom && sections.length) {
-        setActiveSection(sections[sections.length - 1].id);
+      if (nearBottom && metrics.length) {
+        setActiveSection(metrics[metrics.length - 1].id);
         return;
       }
 
-      let current = sections[0]?.id || 'home';
-      const triggerY = y + Math.min(260, window.innerHeight * 0.32);
-      for (const sec of sections) {
-        if (triggerY >= sec.offsetTop) {
-          current = sec.id;
+      let current = metrics[0]?.id || 'home';
+      const triggerY = y + Math.min(260, vh * 0.32);
+      for (const m of metrics) {
+        if (triggerY >= m.top) {
+          current = m.id;
         }
       }
       setActiveSection(current);
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    ro?.observe(document.body);
+
+    measure();
+    updateActive();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+    };
   }, [loading]);
 
   return (

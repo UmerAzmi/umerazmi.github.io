@@ -35,7 +35,7 @@ const ROLES = [
 const LOOKS = {
   suit: {
     label: 'Suit',
-    src: assetUrl('images/my-blackSuit.png'),
+    src: assetUrl('images/my-blackSuit.webp'),
     ribbon:
       'linear-gradient(125deg, transparent 22%, rgba(217, 75, 75, 0.24) 48%, rgba(217, 75, 75, 0.08) 60%, transparent 78%)',
     glow: 'radial-gradient(circle, rgba(224, 72, 72, 0.88) 0%, rgba(202, 70, 70, 0.44) 46%, transparent 74%)',
@@ -43,7 +43,7 @@ const LOOKS = {
   },
   coat: {
     label: 'Coat',
-    src: assetUrl('images/my-coat.png'),
+    src: assetUrl('images/my-coat.webp'),
     ribbon:
       'linear-gradient(125deg, transparent 22%, rgba(220, 120, 72, 0.24) 48%, rgba(217, 75, 75, 0.09) 60%, transparent 78%)',
     glow: 'radial-gradient(circle, rgba(224, 112, 68, 0.85) 0%, rgba(202, 83, 83, 0.42) 46%, transparent 74%)',
@@ -67,8 +67,8 @@ export function Hero({ onCopyEmail }: HeroProps) {
   });
 
   // Scroll-driven editorial choreography (Nike watermark drift + LOOP depth)
-  const wmTopX = useTransform(scrollYProgress, [0, 1], ['0%', '-10%']);
-  const wmBotX = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const wmTopX = useTransform(scrollYProgress, [0, 1], ['0%', '-28%']);
+  const wmBotX = useTransform(scrollYProgress, [0, 1], ['0%', '28%']);
   const ribbonY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   const portraitScrollY = useTransform(scrollYProgress, [0, 1], [0, 44]);
   const portraitScrollScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
@@ -135,7 +135,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
         id="home"
         ref={heroRef}
         onMouseMove={handleHeroPointer}
-        className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-[84px] pb-16 lg:pt-[86px] lg:pb-20"
+        className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-[86px] lg:pb-20"
       >
         {/* Ambient Grid + Diagonal Ribbon Sweep + Giant Watermark Typography */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -169,13 +169,13 @@ export function Hero({ onCopyEmail }: HeroProps) {
           <div className="absolute inset-0 flex flex-col justify-center select-none">
             <motion.div
               style={{ x: wmTopX }}
-              className="font-display text-[clamp(6.5rem,20vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.04em] whitespace-nowrap text-[var(--watermark)]"
+              className="font-display text-[clamp(4.8rem,22vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[var(--watermark)]"
             >
               UMER
             </motion.div>
             <motion.div
               style={{ x: wmBotX }}
-              className="font-display self-end text-[clamp(6.5rem,20vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.04em] whitespace-nowrap text-[var(--watermark)]"
+              className="font-display self-end text-[clamp(4.8rem,22vw,19rem)] leading-[0.82] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[var(--watermark)]"
             >
               AZMI
             </motion.div>
@@ -245,6 +245,11 @@ export function Hero({ onCopyEmail }: HeroProps) {
                       key={activeLook.src}
                       src={activeLook.src}
                       alt="Umer Azmi portrait"
+                      width={400}
+                      height={400}
+                      loading="eager"
+                      decoding="sync"
+                      fetchPriority="high"
                       initial={{ opacity: 0.15, scale: 1.07 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0.15, scale: 0.96 }}
@@ -460,7 +465,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
                 key={item.label}
                 whileHover={{ y: -2 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-left shadow-[var(--shadow-sm)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--accent-border)]"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-center shadow-[var(--shadow-sm)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--accent-border)] lg:text-left"
               >
                 <div className="font-mono-code mb-1.5 text-[0.7rem] uppercase tracking-wider text-[var(--text-subtle)]">
                   {item.label}

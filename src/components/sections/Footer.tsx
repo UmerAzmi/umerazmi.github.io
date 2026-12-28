@@ -57,12 +57,22 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Oversized editorial wordmark bleed */}
-        <div
-          aria-hidden="true"
-          className="font-display border-t border-[var(--border)] pt-4 text-center text-[clamp(3.2rem,13vw,10.5rem)] leading-[0.88] font-extrabold tracking-[-0.04em] whitespace-nowrap text-[var(--watermark)] select-none"
-        >
-          UMER AZMI
+      </div>
+
+      {/* Full-width slow infinite editorial marquee */}
+      <div
+        aria-hidden="true"
+        className="marquee-wrap marquee-fade-mask w-full overflow-hidden border-t border-[var(--border)] pt-4 select-none"
+      >
+        <div className="marquee-track items-center">
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className="font-display inline-flex shrink-0 items-center pr-12 text-[clamp(3.2rem,13vw,10.5rem)] leading-[0.88] font-extrabold tracking-[-0.04em] whitespace-nowrap text-[var(--watermark)] sm:pr-20"
+            >
+              UMER AZMI
+            </span>
+          ))}
         </div>
       </div>
     </footer>

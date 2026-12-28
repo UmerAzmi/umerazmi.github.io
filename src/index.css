@@ -13,20 +13,20 @@
 
   --bg:            #070709;
   --bg-alt:        #0c0c10;
-  --surface:       rgba(18, 18, 23, 0.88);
+  --surface:       rgba(18, 18, 23, 0.80);
   --surface-solid: #121217;
   --surface-2:     rgba(26, 26, 34, 0.78);
   --surface-hover: rgba(34, 34, 44, 0.92);
   --surface-glass: rgba(9, 9, 12, 0.84);
 
-  /* Scroll-driven chapter background tones (dark editorial) */
-  --chapter-home:       #07070a;
-  --chapter-services:   #0b0b10;
-  --chapter-skills:     #0f0e13;
-  --chapter-experience: #110d0d;
-  --chapter-education:  #0b0c11;
-  --chapter-projects:   #060608;
-  --chapter-contact:    #0a0a0e;
+  /* Scroll-driven chapter background tones (dark editorial, warm/cool rhythm) */
+  --chapter-home:       #08070a;
+  --chapter-services:   #0f1927;
+  --chapter-skills:     #21190f;
+  --chapter-experience: #211014;
+  --chapter-education:  #0e1a29;
+  --chapter-projects:   #1e1810;
+  --chapter-contact:    #130f1d;
 
   --text:          #f5f4f0;
   --text-muted:    #a7a6ad;
@@ -149,7 +149,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 76px;
+    scroll-padding-top: 96px;
     overflow-x: clip;
     max-width: 100%;
   }

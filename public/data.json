@@ -6,7 +6,7 @@
         "technologies": ["JavaScript", "Chrome MV3", "Python", "Playwright", "SurveyJS"],
         "link": null,
         "linkLabel": "Internal Team Tool",
-        "image": "images/projects/fieldspot-thumb.jpg",
+        "image": "images/projects/fieldspot-thumb.webp",
         "video": "videos/fieldspot-sample-demo.mp4",
         "status": "completed",
         "year": "2026"
@@ -16,7 +16,7 @@
         "description": "Built to stop bouncing between bank, credit card, and UPI (GPay, PhonePe, Paytm, and others) statement PDFs to track spending. Runs completely offline on your device so no personal or financial data is ever shared or uploaded.",
         "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Capacitor", "Vite", "PWA"],
         "link": "https://umerazmi.github.io/spendlens/",
-        "image": "images/projects/spendlens.png",
+        "image": "images/projects/spendlens.webp",
         "video": null,
         "status": "personal",
         "year": "2026"
@@ -26,7 +26,7 @@
         "description": "A centralized hub for all the apps and games I have built, making it easy to browse and launch everything directly from one place.",
         "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Vite", "PWA"],
         "link": "https://umerazmi.github.io/game-library/",
-        "image": "images/projects/game-library.png",
+        "image": "images/projects/game-library.webp",
         "video": null,
         "status": "personal",
         "year": "2026"
@@ -36,7 +36,7 @@
         "description": "A private music streaming web app currently built for personal use only, powered by Cloudflare R2 and GitHub Pages at zero hosting cost with an encrypted catalog vault and Android sync scripts.",
         "technologies": ["React", "TypeScript", "Tailwind CSS", "Motion", "Python", "Cloudflare R2"],
         "link": "https://umerazmi.github.io/ua-music/",
-        "image": "images/projects/ua-music.png",
+        "image": "images/projects/ua-music.webp",
         "video": "videos/ua-music-demo.mp4",
         "status": "personal",
         "year": "2026"
@@ -46,7 +46,7 @@
         "description": "A modern responsive business website built for a local pharmacy featuring medicine stock search, WhatsApp prescription inquiry, Google Maps integration, and dark/light UI.",
         "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "React"],
         "link": "https://fair-care-website.vercel.app/",
-        "image": "images/projects/faircare.png",
+        "image": "images/projects/faircare.webp",
         "video": null,
         "status": "live",
         "year": "2025"
@@ -56,7 +56,7 @@
         "description": "An interactive JavaScript learning platform covering fundamentals to advanced concepts including asynchronous programming and DOM manipulation with live examples.",
         "technologies": ["JavaScript", "HTML", "CSS"],
         "link": "https://UmerAzmi.github.io/javascript-mastery/",
-        "image": "images/projects/js-mastery.png",
+        "image": "images/projects/js-mastery.webp",
         "video": null,
         "status": "live",
         "year": "2025"
@@ -66,7 +66,7 @@
       "description": "An AI-powered system to generate and decode QR codes with enhanced artistic styling. Built with Python and deployed using Streamlit for an interactive web interface.",
       "technologies": ["Python", "Streamlit", "OpenCV", "PIL", "NumPy"],
       "link": null,
-      "image": "images/projects/qr-code-thumb.jpg",
+      "image": "images/projects/qr-code-thumb.webp",
       "video": "videos/qr-code.mp4",
       "status": "completed",
       "year": "2023"
@@ -76,7 +76,7 @@
       "description": "A content-based book recommendation system using NLP techniques such as cosine similarity and vectorization to suggest personalized book recommendations.",
       "technologies": ["Python", "Streamlit", "Pandas", "Scikit-learn"],
       "link": "https://bookhu3.streamlit.app/",
-      "image": "images/projects/bookhub.png",
+      "image": "images/projects/bookhub.webp",
       "video": null,
       "status": "live",
       "year": "2022"

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useInView } from 'motion/react';
 import {
   ExternalLink,
   Maximize2,
@@ -161,10 +161,12 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
   const [scrollRatio, setScrollRatio] = useState(0);
   const [thumbRatio, setThumbRatio] = useState(0.35);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollbarTrackRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const isProjectsNear = useInView(sectionRef, { once: true, margin: '300px 0px' });
 
   const filtered = useMemo(() => {
     if (!projects) return [];
@@ -225,7 +227,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
     el.scrollTo({ left: 0, behavior: 'auto' });
     const raf = requestAnimationFrame(updateScrollState);
     const onResize = () => updateScrollState();
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
@@ -286,7 +288,8 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
   return (
     <section
       id="projects"
-      className="border-y border-[var(--border)] py-24 lg:py-28"
+      ref={sectionRef}
+      className="border-y border-[var(--border)] pt-20 pb-20 lg:pt-22 lg:pb-24"
     >
       <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
@@ -513,7 +516,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                     }}
                     className="group/stage relative aspect-[16/10] w-full max-w-[520px] cursor-pointer overflow-hidden rounded-2xl border border-white/20 bg-[#0d0d12] shadow-[0_28px_64px_rgba(0,0,0,0.65)]"
                   >
-                    {activeSpotlight.video ? (
+                    {activeSpotlight.video && isProjectsNear ? (
                       <video
                         src={assetUrl(activeSpotlight.video)}
                         poster={
@@ -525,12 +528,17 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                         muted
                         loop
                         playsInline
+                        preload="auto"
                         className="h-full w-full object-cover"
                       />
                     ) : activeSpotlight.image ? (
                       <img
                         src={assetUrl(activeSpotlight.image)}
                         alt={`${activeSpotlight.title} spotlight preview`}
+                        width={520}
+                        height={325}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     ) : null}
@@ -584,6 +592,10 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                               src={assetUrl(item.image)}
                               alt=""
                               aria-hidden="true"
+                              width={88}
+                              height={54}
+                              loading="lazy"
+                              decoding="async"
                               className="h-full w-full object-cover"
                             />
                             {item.video && (
@@ -845,7 +857,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                                   muted
                                   loop
                                   playsInline
-                                  preload="metadata"
+                                  preload="none"
                                   className="h-full w-full object-cover transition-transform duration-500 group-hover/media:scale-105"
                                 />
                                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 transition-opacity duration-200 group-hover/media:opacity-0">
@@ -858,7 +870,10 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                               <img
                                 src={imgPath}
                                 alt={`${project.title} preview`}
+                                width={388}
+                                height={243}
                                 loading="lazy"
+                                decoding="async"
                                 className="h-full w-full object-cover transition-transform duration-500 group-hover/media:scale-105"
                               />
                             ) : (
@@ -1078,6 +1093,7 @@ export function Projects({ projects, loading, error, onRetry }: ProjectsProps) {
                   <img
                     src={assetUrl(selectedProject.image)}
                     alt={`${selectedProject.title} preview`}
+                    decoding="async"
                     className="h-full w-full object-contain"
                   />
                 ) : (

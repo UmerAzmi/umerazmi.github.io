@@ -28,7 +28,7 @@ export function ExperienceSection({
   return (
     <section
       id="experience"
-      className="border-t border-[var(--border)] py-24 lg:py-28"
+      className="border-t border-[var(--border)] pt-20 pb-20 lg:pt-22 lg:pb-24"
     >
       <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
@@ -144,7 +144,7 @@ export function EducationSection({
   const scaleY = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
 
   return (
-    <section id="education" className="border-t border-[var(--border)] py-24 lg:py-28">
+    <section id="education" className="border-t border-[var(--border)] pt-20 pb-20 lg:pt-22 lg:pb-24">
       <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
           index="04"

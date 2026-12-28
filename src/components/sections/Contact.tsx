@@ -97,7 +97,7 @@ export function Contact({ onCopyEmail, onNotify }: ContactProps) {
   }
 
   return (
-    <section id="contact" className="py-24 lg:py-28">
+    <section id="contact" className="pt-20 pb-20 lg:pt-22 lg:pb-24">
       <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
           index="06"

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Code2, Terminal, Bot, LineChart, Layers, Handshake } from 'lucide-react';
+import { Code2, Terminal, Bot, LineChart, Puzzle, Handshake } from 'lucide-react';
 import { SpotlightCard } from '../ui/SpotlightCard';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -7,7 +7,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="py-24 lg:py-28"
+      className="pt-20 pb-20 lg:pt-22 lg:pb-24"
     >
       <div className="mx-auto max-w-[1220px] px-6">
         <SectionHeading
@@ -17,7 +17,7 @@ export function Services() {
           titleAccent="Services"
           subtitle="End-to-end solutions from scoping and interface design to shipping reliable software."
           curve="step"
-          curveLabel="06 CAPABILITIES"
+          curveLabel="CAPABILITIES"
         />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
@@ -42,7 +42,7 @@ export function Services() {
                   <div>
                     <h3 className="font-display mb-2 text-xl font-bold">Web Development</h3>
                     <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-                      Fast, responsive, accessible websites and web applications built with HTML, CSS, JavaScript, React, and Next.js. Clean component architecture and performance-first execution.
+                      Fast, responsive websites and web applications with polished UI/UX, dark and light themes, and smooth Motion interactions built with React, Next.js, and TypeScript.
                     </p>
                   </div>
 
@@ -71,7 +71,7 @@ export function Services() {
               </div>
 
               <div className="flex flex-wrap gap-1.5">
-                {['HTML / CSS', 'JavaScript', 'React', 'Next.js', 'TypeScript'].map((tag) => (
+                {['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'UI / UX'].map((tag) => (
                   <span
                     key={tag}
                     className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[0.72rem] text-[var(--text-muted)]"
@@ -114,26 +114,27 @@ export function Services() {
             </div>
           </SpotlightCard>
 
-          {/* 03 AI & Automation */}
+          {/* 03 Freelance & UAT Delivery (short box beside Data Analysis & BI) */}
           <SpotlightCard className="p-7 md:col-span-1 lg:col-span-2" delay={0.1}>
             <div className="flex h-full flex-col justify-between gap-5">
               <div>
                 <div className="flex items-start justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)]">
-                    <Bot className="h-5.5 w-5.5" />
+                    <Handshake className="h-5.5 w-5.5" />
                   </div>
                   <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-semibold text-[var(--text-subtle)]">
                     03
                   </span>
                 </div>
-                <h3 className="font-display mt-5 mb-2 text-xl font-bold">AI &amp; Automation</h3>
+                <h3 className="font-display mt-5 mb-2 text-xl font-bold">
+                  Freelance &amp; UAT Delivery
+                </h3>
                 <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-                  AI-powered tools, computer vision utilities, and interactive Streamlit workflows.
+                  Full project lifecycle from requirements analysis and User Acceptance Testing (UAT) to clean production shipping.
                 </p>
               </div>
-
               <div className="flex flex-wrap gap-1.5">
-                {['OpenCV', 'Streamlit', 'NLP'].map((tag) => (
+                {['Scoping', 'UAT', 'Deployment'].map((tag) => (
                   <span
                     key={tag}
                     className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[0.72rem] text-[var(--text-muted)]"
@@ -203,25 +204,25 @@ export function Services() {
             </div>
           </SpotlightCard>
 
-          {/* 05 UI / UX Engineering */}
+          {/* 05 AI & Automation */}
           <SpotlightCard className="p-7 md:col-span-1 lg:col-span-3" delay={0.18}>
             <div className="flex h-full flex-col justify-between gap-5">
               <div>
                 <div className="flex items-start justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)]">
-                    <Layers className="h-5.5 w-5.5" />
+                    <Bot className="h-5.5 w-5.5" />
                   </div>
                   <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-semibold text-[var(--text-subtle)]">
                     05
                   </span>
                 </div>
-                <h3 className="font-display mt-5 mb-2 text-xl font-bold">UI / UX Engineering</h3>
+                <h3 className="font-display mt-5 mb-2 text-xl font-bold">AI &amp; Automation</h3>
                 <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-                  Responsive interfaces with Tailwind CSS, clean dark and light design systems, and thoughtful Motion feedback.
+                  AI-powered tools, computer vision utilities, NLP recommenders, and interactive Streamlit workflows built to simplify complex tasks.
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {['Tailwind CSS', 'Design Systems', 'Motion'].map((tag) => (
+                {['OpenCV', 'Streamlit', 'NLP'].map((tag) => (
                   <span
                     key={tag}
                     className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[0.72rem] text-[var(--text-muted)]"
@@ -233,27 +234,27 @@ export function Services() {
             </div>
           </SpotlightCard>
 
-          {/* 06 Freelance & UAT Delivery */}
+          {/* 06 Custom Tools & Extensions */}
           <SpotlightCard className="p-7 md:col-span-1 lg:col-span-3" delay={0.22}>
             <div className="flex h-full flex-col justify-between gap-5">
               <div>
                 <div className="flex items-start justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)]">
-                    <Handshake className="h-5.5 w-5.5" />
+                    <Puzzle className="h-5.5 w-5.5" />
                   </div>
                   <span className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-semibold text-[var(--text-subtle)]">
                     06
                   </span>
                 </div>
                 <h3 className="font-display mt-5 mb-2 text-xl font-bold">
-                  Freelance &amp; UAT Delivery
+                  Custom Tools &amp; Extensions
                 </h3>
                 <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-                  Full project lifecycle from requirements analysis and User Acceptance Testing (UAT) to clean production shipping.
+                  Chrome/Edge Manifest V3 extensions, offline-first PWAs, and internal team utilities designed to cut repetitive manual work.
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {['Scoping', 'UAT', 'Deployment'].map((tag) => (
+                {['Chrome MV3', 'Playwright', 'PWA Tools'].map((tag) => (
                   <span
                     key={tag}
                     className="font-mono-code rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[0.72rem] text-[var(--text-muted)]"
